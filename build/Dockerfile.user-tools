@@ -1,0 +1,9 @@
+FROM alpine:3.20
+
+RUN apk add --no-cache bash curl ca-certificates
+
+WORKDIR /work
+
+COPY scripts/bootstrap/user/install.sh /opt/offload/bootstrap/user/install.sh
+
+ENTRYPOINT ["/bin/bash"]

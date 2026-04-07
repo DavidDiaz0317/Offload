@@ -1,0 +1,13 @@
+apiVersion: offloadml.dev/v1alpha1
+kind: Task
+mode: job
+context: ./build-context
+dockerfile: Dockerfile
+cmd: python /app/train.py
+env:
+  EXAMPLE: "1"
+resources:
+  cpu: 500m
+  memory: 512Mi
+replicas: 1
+max_retries: 2

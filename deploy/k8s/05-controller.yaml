@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: offload-controller
+  namespace: offload-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: offload-controller
+  template:
+    metadata:
+      labels:
+        app: offload-controller
+    spec:
+      serviceAccountName: offload-controller
+      containers:
+        - name: controller
+          image: ghcr.io/offloadml/controller:mvp
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: OFFLOAD_NAMESPACE
+              value: offload-system
+            - name: REDIS_ADDR
+              value: redis.offload-system.svc.cluster.local:6379
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: offload-secrets
+                  key: REDIS_PASSWORD
+            - name: RUNNER_IMAGE
+              value: ghcr.io/offloadml/runner:mvp
+            - name: KANIKO_IMAGE
+              value: gcr.io/kaniko-project/executor:v1.23.2-debug
+            - name: REGISTRY_ADDR
+              value: 127.0.0.1:32000
+            - name: MINIO_ENDPOINT
+              value: minio.offload-system.svc.cluster.local:9000
+            - name: MINIO_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: offload-secrets
+                  key: MINIO_ROOT_USER
+            - name: MINIO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: offload-secrets
+                  key: MINIO_ROOT_PASSWORD
+            - name: MINIO_BUCKET
+              value: offload-artifacts
+            - name: BUILD_JOB_TIMEOUT
+              value: 30m

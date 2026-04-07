@@ -1,0 +1,10 @@
+FROM alpine:3.20
+
+RUN apk add --no-cache bash curl openssh-client kubectl ca-certificates
+
+WORKDIR /work
+
+COPY scripts/bootstrap/admin/install.sh /opt/offload/bootstrap/admin/install.sh
+COPY scripts/bootstrap/node/ubuntu.sh /opt/offload/bootstrap/node/ubuntu.sh
+
+ENTRYPOINT ["/bin/bash"]

@@ -1,0 +1,9 @@
+bin/
+out/
+.edgetune/
+.gocache/
+.gomodcache/
+.gotelemetry/
+.pytest_cache/
+offload-images.tar
+offload-images-new.tar
